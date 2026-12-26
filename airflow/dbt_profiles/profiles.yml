@@ -1,0 +1,7 @@
+financial_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /usr/local/airflow/project/dbt_project/financial_analytics/dev.duckdb
+      threads: 1

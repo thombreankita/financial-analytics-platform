@@ -33,4 +33,4 @@ dbt_project/financial_analytics/dev.duckdb
 dbt_project/financial_analytics/prod.duckdb
 
 # Airflow logs
-airflow/logs/
+airflow/logs/airflow/dbt_profiles/.user.yml
