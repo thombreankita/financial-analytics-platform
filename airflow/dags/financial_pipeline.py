@@ -3,9 +3,6 @@ from airflow.operators.python import PythonOperator
 from datetime import datetime
 from airflow.operators.bash import BashOperator
 
-def ingestion_task():
-    print('Ingestion starting')
-
 def validation_task():
     print('Validation complete')
 
@@ -16,9 +13,9 @@ with DAG(
     catchup=False
 ) as dag:
 
-    run_ingestion = PythonOperator(
+    run_ingestion = BashOperator(
         task_id="Ingest_data",
-        python_callable=ingestion_task
+        bash_command= "cd /usr/local/airflow/project && python -m ingestion.ingest"
     )
 
     run_validation = PythonOperator(

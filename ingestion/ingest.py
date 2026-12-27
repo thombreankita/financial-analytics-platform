@@ -60,7 +60,7 @@ def main():
     try:
         print(f'Loading Raw Data ....')
         filepath = Path(__file__).parent.parent / "data" / "raw" / "PS_20174392719_1491204439457_log.csv"
-        dict_fin = load_raw_data(filepath)
+        dict_fin = load_raw_data(filepath, nrows = 10000)
         print(f"Rows Loaded: {dict_fin['df'].shape[0]}")
         print(f"File Validation: {dict_fin['file_check']}")
         print(f"Schema Validation: {dict_fin['schema_check']}")
@@ -71,12 +71,15 @@ def main():
         status = True
     except FileNotFoundError as e:
         print(f'Error — Raw file not found. Check data/raw/ folder exists and CSV is present.')
+        raise
     except ValueError as e:
         print(f' Error — Data validation error. Check your input file and column types.')
         print(f'Details:{e}')
+        raise
     except TypeError as e:
         print(f'Error — Invalid column type in dataset')
         print(f'Details:{e}')
+        raise
     finally:
         timer_e = t.time()
         stat = "Completed" if status else "Failed"
